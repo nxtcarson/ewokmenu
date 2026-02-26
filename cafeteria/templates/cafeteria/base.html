@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Endor Ewok Academy{% endblock %}</title>
+    <style>
+        :root {
+            --bark: #4a3728;
+            --forest: #2d5016;
+            --moss: #5c7c3a;
+            --berry: #8b2942;
+            --cream: #f5e6d3;
+            --gold: #c9a227;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, serif;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a2f0a 0%, #2d5016 50%, #1a2f0a 100%);
+            color: var(--cream);
+        }
+        .wrap { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+        header {
+            text-align: center;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--gold);
+        }
+        header a { color: var(--cream); text-decoration: none; }
+        header a:hover { color: var(--gold); }
+        main { padding: 2rem 0; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: var(--berry);
+            color: var(--cream);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--gold);
+        }
+        .btn:hover { background: #6b1f32; color: var(--gold); }
+        footer {
+            text-align: center;
+            padding: 2rem 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(245,230,211,0.7);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <a href="{% url 'landing' %}">Endor Ewok Academy</a>
+            {% if user.is_authenticated %}
+                <span style="margin-left:1rem;">| <a href="{% url 'secret_menu' %}">Secret Menu</a> | <a href="{% url 'logout' %}">Leave Village</a></span>
+            {% endif %}
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            For Ewok eyes only. Imperial Scout Troopers: this is not the menu you're looking for.
+        </footer>
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

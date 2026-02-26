@@ -1,0 +1,48 @@
+{% extends 'cafeteria/base.html' %}
+{% block title %}Village Access — Identify Yourself{% endblock %}
+{% block extra_css %}
+<style>
+    .login-box {
+        max-width: 360px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: rgba(74,55,40,0.6);
+        border-radius: 12px;
+        border: 2px solid var(--gold);
+    }
+    .login-box h2 { text-align: center; color: var(--gold); margin-top: 0; }
+    .login-box p { text-align: center; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .login-box label { display: block; margin-bottom: 0.3rem; }
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+        width: 100%;
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+        border-radius: 6px;
+        border: 1px solid var(--bark);
+        background: var(--cream);
+        color: var(--bark);
+    }
+    .login-box button { width: 100%; padding: 0.6rem; font-size: 1rem; cursor: pointer; }
+    .warn { font-size: 0.85rem; color: #c9a227; margin-top: 1rem; text-align: center; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="login-box">
+    <h2>Identify Yourself</h2>
+    <p>Prove you're Ewok, not Empire.</p>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next|default:'/secret-menu/' }}">
+        {% if form.non_field_errors %}
+        <p style="color:#e74c3c; font-size:0.9rem;">{{ form.non_field_errors }}</p>
+        {% endif %}
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" required autofocus value="{{ form.username.value|default:'' }}">
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" required>
+        <button type="submit" class="btn">Yub Nub — Enter the Village</button>
+    </form>
+    <p class="warn">Imperial credentials will be rejected. (Probably.)</p>
+</div>
+{% endblock %}
